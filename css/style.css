@@ -1,4 +1,5 @@
 /* Foundations and type */
+/*Eric Gabriel Cheng Li (301575822)*/
 :root {
   --paper: #fafaf7;
   --ink: #131313;
@@ -487,5 +488,36 @@ figcaption {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+.analysis-copy > section,
+.analysis-copy figure {
+  margin-block-start: 1.5rem;
+}
+
+/* Image and text */
+.media-text {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--gap);
+  margin-block-start: 1.5rem;
+}
+.media-text > figure,
+.media-text-copy > p {
+  margin-block-start: 0;
+}
+.media-text-copy {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: var(--gap);
+}
+@media (max-width: 48rem) {
+  .media-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .media-text-copy {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--line);
+    padding-inline-start: 0;
+    padding-block-start: 1rem;
   }
 }
