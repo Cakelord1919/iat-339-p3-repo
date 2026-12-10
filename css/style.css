@@ -444,6 +444,15 @@ figcaption {
   color: var(--ink);
 }
 
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 @media (max-width: 55rem) {
   .edition {
     display: none;
