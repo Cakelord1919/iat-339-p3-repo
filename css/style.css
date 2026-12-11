@@ -1,5 +1,5 @@
 /* Foundations and type */
-/*Eric Gabriel Cheng Li (301575822)*/
+/* Eric Gabriel Cheng Li (301575822) */
 :root {
   --paper: #fafaf7;
   --ink: #131313;
@@ -8,7 +8,7 @@
   --yellow: #ffe500;
   --gutter: 4.5vw;
   --gap: 1.5rem;
-  /* W3Schools reference: https://www.w3schools.com/cssref/func_clamp.php, use clamp helps me reduce the stress of creating multiple @media */
+  /* Use clamp() for fluid spacing with fixed lower and upper bounds: https://www.w3schools.com/cssref/func_clamp.php */
   --section-space: clamp(3rem, 7vw, 7rem);
 }
 
@@ -56,23 +56,28 @@ p {
 h1,
 h2,
 h3,
-h4 {
+h4,
+.type-h1,
+.type-h2,
+.type-h3,
+.type-h4 {
   margin: 0;
   font-weight: 550;
   letter-spacing: -0.055em;
   line-height: 1;
   overflow-wrap: break-word;
 }
-h1 {
+:is(h1, .type-h1) {
   font-size: clamp(3rem, 8vw, 8rem);
 }
-h2 {
+:is(h2, .type-h2) {
   font-size: clamp(2.25rem, 5vw, 5rem);
 }
-h3 {
+:is(h3, .type-h3) {
   font-size: clamp(1.25rem, 2vw, 2rem);
 }
-h4 {
+h4:not(.type-h1, .type-h2, .type-h3),
+.type-h4 {
   font-size: clamp(1.15rem, 1.7vw, 1.65rem);
 }
 .micro,
@@ -211,10 +216,10 @@ dt,
   flex-wrap: wrap;
   gap: var(--gap);
 }
-.hero-overlay h1 {
+.hero-overlay :is(h1, .type-h1) {
   flex: 1 1 8ch;
 }
-.hero-overlay h1 span,
+.hero-overlay :is(h1, .type-h1) span,
 h2 span,
 .yellow-dot {
   color: var(--yellow);
